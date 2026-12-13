@@ -1,0 +1,8 @@
+# Builds e executaveis (publicados via GitHub Releases)
+build/
+dist/
+__pycache__/
+*.pyc
+Instalador_2TDraw_Setup.exe
+*.zip
+*.log

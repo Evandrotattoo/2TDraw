@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2T Draw — Editor Gráfico Vetorial Profissional</title>
+  <link rel="icon" type="image/x-icon" href="logo.ico">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-neon-theme">
+  <!-- TOP APP BAR / BRANDING -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-badge">
+        <img src="logo.png" alt="2T Logo" class="brand-logo" onerror="this.style.display='none'">
+        <span class="brand-title">2T <span class="highlight">DRAW</span></span>
+      </div>
+      <!-- TOP MENU BAR (Corel Style) -->
+      <nav class="corel-menu-bar">
+        <div class="menu-item" id="menu-file">
+          <span>Arquivo</span>
+          <div class="dropdown-menu">
+            <button id="menu-new"><i class="fa-solid fa-file"></i> Novo <span>Ctrl+N</span></button>
+            <button id="menu-open-file"><i class="fa-solid fa-folder-open"></i> Abrir Projeto / Vetor... <span>Ctrl+O</span></button>
+            <button id="menu-save-project"><i class="fa-solid fa-floppy-disk"></i> Salvar Projeto (.2tdraw) <span>Ctrl+S</span></button>
+            <div class="divider"></div>
+            <button id="menu-save-svg"><i class="fa-solid fa-bezier-curve"></i> Exportar Vetor (.SVG) <span>Ctrl+Shift+S</span></button>
+            <button id="menu-export-png"><i class="fa-solid fa-image"></i> Exportar Imagem (PNG 300 DPI) <span>Ctrl+E</span></button>
+            <button id="menu-export-pdf"><i class="fa-solid fa-print"></i> Imprimir Página Única <span>Ctrl+P</span></button>
+            <button id="menu-tile-print"><i class="fa-solid fa-table-cells-large"></i> Imprimir em Mosaico / Pôster (Decalques Grandes)...</button>
+            <div class="divider"></div>
+            <button id="menu-clear"><i class="fa-solid fa-trash-can"></i> Limpar Prancheta</button>
+          </div>
+        </div>
+        <div class="menu-item" id="menu-edit">
+          <span>Editar</span>
+          <div class="dropdown-menu">
+            <button id="menu-undo"><i class="fa-solid fa-rotate-left"></i> Desfazer <span>Ctrl+Z</span></button>
+            <button id="menu-redo"><i class="fa-solid fa-rotate-right"></i> Refazer <span>Ctrl+Y</span></button>
+            <div class="divider"></div>
+            <button id="menu-cut"><i class="fa-solid fa-scissors"></i> Recortar <span>Ctrl+X</span></button>
+            <button id="menu-copy"><i class="fa-solid fa-copy"></i> Copiar <span>Ctrl+C</span></button>
+            <button id="menu-paste"><i class="fa-solid fa-paste"></i> Colar <span>Ctrl+V</span></button>
+            <button id="menu-duplicate"><i class="fa-solid fa-clone"></i> Duplicar <span>Ctrl+D</span></button>
+            <button id="menu-delete"><i class="fa-solid fa-trash"></i> Excluir <span>Del</span></button>
+            <div class="divider"></div>
+            <button id="menu-select-all"><i class="fa-solid fa-object-ungroup"></i> Selecionar Tudo <span>Ctrl+A</span></button>
+          </div>
+        </div>
+        <div class="menu-item" id="menu-view">
+          <span>Exibir</span>
+          <div class="dropdown-menu">
+            <button id="menu-zoom-in"><i class="fa-solid fa-magnifying-glass-plus"></i> Mais Zoom <span>Ctrl +</span></button>
+            <button id="menu-zoom-out"><i class="fa-solid fa-magnifying-glass-minus"></i> Menos Zoom <span>Ctrl -</span></button>
+            <button id="menu-zoom-fit"><i class="fa-solid fa-expand"></i> Ajustar à Página <span>F4</span></button>
+            <button id="menu-zoom-100"><i class="fa-solid fa-arrows-to-dot"></i> Zoom 100% <span>Ctrl+1</span></button>
+            <div class="divider"></div>
+            <button id="menu-toggle-rulers"><i class="fa-solid fa-ruler-combined"></i> Régua Visível</button>
+            <button id="menu-toggle-grid"><i class="fa-solid fa-border-all"></i> Grade Magnética</button>
+            <button id="menu-clear-guides"><i class="fa-solid fa-lines-leaning"></i> Limpar Linhas Guia</button>
+          </div>
+        </div>
+        <div class="menu-item" id="menu-layout">
+          <span>Layout</span>
+          <div class="dropdown-menu">
+            <button id="menu-page-a4">Página A4 (210 x 297 mm)</button>
+            <button id="menu-page-a3">Página A3 (297 x 420 mm)</button>
+            <button id="menu-page-letter">Carta (216 x 279 mm)</button>
+            <button id="menu-page-square">Quadrado Instagram (1080 x 1080 px)</button>
+            <div class="divider"></div>
+            <button id="menu-orient-portrait"><i class="fa-regular fa-file"></i> Retrato</button>
+            <button id="menu-orient-landscape"><i class="fa-solid fa-file fa-rotate-90"></i> Paisagem</button>
+          </div>
+        </div>
+        <div class="menu-item" id="menu-object">
+          <span>Objeto</span>
+          <div class="dropdown-menu">
+            <button id="menu-align-center-h">Alinhar Centros Horizontais <span>C</span></button>
+            <button id="menu-align-center-v">Alinhar Centros Verticais <span>E</span></button>
+            <button id="menu-center-page">Centralizar na Página <span>P</span></button>
+            <div class="divider"></div>
+            <button id="menu-group"><i class="fa-solid fa-object-group"></i> Agrupar <span>Ctrl+G</span></button>
+            <button id="menu-ungroup"><i class="fa-solid fa-object-ungroup"></i> Desagrupar <span>Ctrl+U</span></button>
+            <div class="divider"></div>
+            <button id="menu-order-front">Trazer para Frente <span>Shift+PageUp</span></button>
+            <button id="menu-order-back">Recuar para Trás <span>Shift+PageDown</span></button>
+            <button id="menu-order-forward">Avançar Um <span>Ctrl+PageUp</span></button>
+            <button id="menu-order-backward">Recuar Um <span>Ctrl+PageDown</span></button>
+            <div class="divider"></div>
+            <button id="menu-convert-curves"><i class="fa-solid fa-draw-polygon"></i> Converter em Curvas <span>Ctrl+Q</span></button>
+          </div>
+        </div>
+        <div class="menu-item" id="menu-effects">
+          <span>Efeitos</span>
+          <div class="dropdown-menu">
+            <button id="menu-fx-shadow"><i class="fa-solid fa-cloud-moon"></i> Sombra Projetada</button>
+            <button id="menu-fx-glow"><i class="fa-solid fa-sun"></i> Brilho Neon 2T</button>
+            <button id="menu-fx-outline"><i class="fa-solid fa-pen-nib"></i> Contorno Externo</button>
+            <button id="menu-fx-mirror-h"><i class="fa-solid fa-arrows-left-right"></i> Espelhar Horizontal</button>
+            <button id="menu-fx-mirror-v"><i class="fa-solid fa-arrows-up-down"></i> Espelhar Vertical</button>
+          </div>
+        </div>
+        <div class="menu-item" id="menu-help">
+          <span>Ajuda</span>
+          <div class="dropdown-menu">
+            <button id="menu-shortcuts-help"><i class="fa-regular fa-keyboard"></i> Teclas de Atalho (Corel)</button>
+            <button id="menu-about"><i class="fa-solid fa-circle-info"></i> Sobre o 2T Draw</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+    
+    <!-- QUICK ACTIONS RIGHT -->
+    <div class="header-right">
+      <button class="top-action-btn" id="btn-quick-new" title="Novo Documento (Ctrl+N)"><i class="fa-solid fa-file"></i></button>
+      <button class="top-action-btn" id="btn-quick-open" title="Importar Vetor/Imagem (Ctrl+O)"><i class="fa-solid fa-folder-open"></i></button>
+      <input type="file" id="file-input" accept=".svg,.png,.jpg,.jpeg" style="display:none">
+      <button class="top-action-btn" id="btn-quick-save" title="Salvar Vetor SVG (Ctrl+S)"><i class="fa-solid fa-floppy-disk"></i></button>
+      <button class="top-action-btn btn-export" id="btn-quick-export" title="Exportar PNG Alta Resolução"><i class="fa-solid fa-file-export"></i> Exportar</button>
+      <button class="top-action-btn" id="btn-quick-print" title="Imprimir / PDF (Ctrl+P)"><i class="fa-solid fa-print"></i></button>
+      <div class="header-sep"></div>
+      <button class="top-action-btn" id="btn-quick-undo" title="Desfazer (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i></button>
+      <button class="top-action-btn" id="btn-quick-redo" title="Refazer (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i></button>
+    </div>
+  </header>
+
+  <!-- DYNAMIC PROPERTY BAR (Barra de Propriedades Corel X7) -->
+  <section class="property-bar" id="property-bar">
+    <!-- Default Page Controls (When nothing is selected) -->
+    <div class="prop-group" id="prop-page-preset">
+      <label>Formato:</label>
+      <select id="sel-page-preset" class="prop-select">
+        <option value="a4">A4 (210 x 297 mm)</option>
+        <option value="a3">A3 (297 x 420 mm)</option>
+        <option value="letter">Carta (216 x 279 mm)</option>
+        <option value="tattoo">Folha Decalque (210 x 300 mm)</option>
+        <option value="instagram">Instagram (1080 x 1080 px)</option>
+        <option value="custom">Personalizado</option>
+      </select>
+    </div>
+
+    <div class="prop-group" id="prop-page-size">
+      <div class="input-with-label">
+        <span class="sub-label">Larg:</span>
+        <input type="number" id="page-width-input" value="210" min="10" max="5000" step="1" class="prop-input-sm">
+      </div>
+      <div class="input-with-label">
+        <span class="sub-label">Alt:</span>
+        <input type="number" id="page-height-input" value="297" min="10" max="5000" step="1" class="prop-input-sm">
+      </div>
+      <div class="btn-group-segmented">
+        <button id="btn-orient-portrait" class="seg-btn active" title="Retrato"><i class="fa-regular fa-file"></i></button>
+        <button id="btn-orient-landscape" class="seg-btn" title="Paisagem"><i class="fa-solid fa-file fa-rotate-90"></i></button>
+      </div>
+      <select id="sel-unit" class="prop-select-unit" title="Unidades">
+        <option value="mm">mm</option>
+        <option value="cm">cm</option>
+        <option value="px">px</option>
+        <option value="in">pol</option>
+      </select>
+    </div>
+
+    <div class="prop-divider"></div>
+
+    <!-- TEXT PROPERTIES (Visible when text selected or Text Tool active) -->
+    <div class="prop-group" id="prop-text-controls" style="display:none;">
+      <select id="sel-text-font" class="prop-select-font" title="Família de Fonte">
+        <optgroup label="✍️ Escrita Manual, Caligrafia & Tattoo">
+          <option value="Great Vibes" style="font-family: 'Great Vibes', cursive;">Great Vibes (Caligrafia Fina)</option>
+          <option value="Dancing Script" style="font-family: 'Dancing Script', cursive;">Dancing Script (Cursiva Fluida)</option>
+          <option value="Alex Brush" style="font-family: 'Alex Brush', cursive;">Alex Brush (Caligrafia Clássica)</option>
+          <option value="Allura" style="font-family: 'Allura', cursive;">Allura (Traço Fino Suave)</option>
+          <option value="Pinyon Script" style="font-family: 'Pinyon Script', cursive;">Pinyon Script (Tattoo Elegante)</option>
+          <option value="Satisfy" style="font-family: 'Satisfy', cursive;">Satisfy (Caligrafia Moderna)</option>
+          <option value="Pacifico" style="font-family: 'Pacifico', cursive;">Pacifico (Brush Retrô)</option>
+          <option value="Segoe Script" style="font-family: 'Segoe Script', cursive;">Segoe Script (Nativa)</option>
+          <option value="Brush Script MT" style="font-family: 'Brush Script MT', cursive;">Brush Script MT (Nativa)</option>
+          <option value="Lucida Handwriting" style="font-family: 'Lucida Handwriting', cursive;">Lucida Handwriting (Nativa)</option>
+          <option value="Edwardian Script ITC" style="font-family: 'Edwardian Script ITC', cursive;">Edwardian Script (Nativa)</option>
+          <option value="Monotype Corsiva" style="font-family: 'Monotype Corsiva', cursive;">Monotype Corsiva (Nativa)</option>
+          <option value="Gabriola" style="font-family: 'Gabriola', cursive;">Gabriola (Nativa)</option>
+        </optgroup>
+        <optgroup label="⚔️ Gótica & Blackletter (Tattoo Chicano)">
+          <option value="UnifrakturMaguntia" style="font-family: 'UnifrakturMaguntia', serif;">Unifraktur (Old English Tattoo)</option>
+          <option value="Old English Text MT" style="font-family: 'Old English Text MT', serif;">Old English Text (Nativa)</option>
+          <option value="Chiller" style="font-family: 'Chiller', cursive;">Chiller (Grunge / Terror)</option>
+        </optgroup>
+        <optgroup label="🎨 Artística & Display Lettering">
+          <option value="Lobster" style="font-family: 'Lobster', cursive;">Lobster (Lettering Bold)</option>
+          <option value="Permanent Marker" style="font-family: 'Permanent Marker', cursive;">Permanent Marker (Marcador)</option>
+          <option value="Bebas Neue" style="font-family: 'Bebas Neue', sans-serif;">Bebas Neue (Condensada)</option>
+          <option value="Anton" style="font-family: 'Anton', sans-serif;">Anton (Impacto Forte)</option>
+          <option value="Cinzel" style="font-family: 'Cinzel', serif;">Cinzel (Romana Imperial)</option>
+          <option value="Oswald" style="font-family: 'Oswald', sans-serif;">Oswald (Moderna Bold)</option>
+          <option value="Impact" style="font-family: 'Impact', sans-serif;">Impact (Nativa)</option>
+          <option value="Press Start 2P" style="font-family: 'Press Start 2P', monospace;">Press Start 2P (Pixel)</option>
+        </optgroup>
+        <optgroup label="📐 Sem Serifa (Moderna)">
+          <option value="Montserrat" selected style="font-family: 'Montserrat', sans-serif;">Montserrat (Padrão)</option>
+          <option value="Poppins" style="font-family: 'Poppins', sans-serif;">Poppins (Geométrica)</option>
+          <option value="Roboto" style="font-family: 'Roboto', sans-serif;">Roboto (Limpa)</option>
+          <option value="Arial" style="font-family: 'Arial', sans-serif;">Arial (Nativa)</option>
+          <option value="Trebuchet MS" style="font-family: 'Trebuchet MS', sans-serif;">Trebuchet MS (Nativa)</option>
+        </optgroup>
+        <optgroup label="🏛️ Serifada Clássica">
+          <option value="Playfair Display" style="font-family: 'Playfair Display', serif;">Playfair Display (Elegante)</option>
+          <option value="Times New Roman" style="font-family: 'Times New Roman', serif;">Times New Roman (Nativa)</option>
+          <option value="Georgia" style="font-family: 'Georgia', serif;">Georgia (Nativa)</option>
+        </optgroup>
+      </select>
+      <div class="input-with-label" title="Tamanho da Fonte (pt)">
+        <i class="fa-solid fa-text-height sub-icon"></i>
+        <input type="number" id="text-size-input" value="36" min="6" max="500" step="1" class="prop-input-xs" title="Tamanho da Fonte">
+        <span class="unit-suffix">pt</span>
+      </div>
+      <div class="btn-group-segmented">
+        <button id="btn-text-bold" class="seg-btn" title="Negrito (Ctrl+B)"><i class="fa-solid fa-bold"></i></button>
+        <button id="btn-text-italic" class="seg-btn" title="Itálico (Ctrl+I)"><i class="fa-solid fa-italic"></i></button>
+        <button id="btn-text-underline" class="seg-btn" title="Sublinhado (Ctrl+U)"><i class="fa-solid fa-underline"></i></button>
+        <button id="btn-text-align-left" class="seg-btn active" title="Alinhar à Esquerda"><i class="fa-solid fa-align-left"></i></button>
+        <button id="btn-text-align-center" class="seg-btn" title="Alinhar ao Centro"><i class="fa-solid fa-align-center"></i></button>
+        <button id="btn-text-align-right" class="seg-btn" title="Alinhar à Direita"><i class="fa-solid fa-align-right"></i></button>
+      </div>
+      <div class="input-with-label" title="Espaçamento entre Letras (Kerning)">
+        <i class="fa-solid fa-arrows-left-right sub-icon"></i>
+        <input type="number" id="text-letter-spacing-input" value="0" min="-10" max="100" step="1" class="prop-input-xs" title="Espaçamento entre Letras (Kerning)">
+        <span class="unit-suffix">px</span>
+      </div>
+      <div class="prop-divider" style="height: 18px; margin: 0 4px;"></div>
+
+      <!-- MODELAR TEXTO (CURVAS, ONDAS E CÍRCULO ESTILO COREL) -->
+      <select id="sel-text-warp" class="prop-select-sm" title="Modelar / Curvar Texto (CorelDRAW: Arco, Onda, Círculo)">
+        <option value="none">─ Reto (Padrão)</option>
+        <option value="arc-up">⌒ Arco Superior</option>
+        <option value="arc-down">⌣ Arco Inferior</option>
+        <option value="wave">∿ Onda Suave</option>
+        <option value="wave-double">≈ Onda Dupla</option>
+        <option value="circle">◯ Circular (360°)</option>
+        <option value="flag">⚑ Faixa / Bandeira</option>
+      </select>
+
+      <div class="input-with-label" id="warp-amount-group" title="Intensidade da Curvatura / Onda" style="display:none;">
+        <i class="fa-solid fa-water sub-icon" title="Curvatura"></i>
+        <input type="range" id="text-warp-slider" min="-100" max="100" value="50" style="width: 55px; height: 14px; accent-color: var(--neon-cyan); cursor: pointer;" title="Deslize para curvar mais ou menos">
+        <input type="number" id="text-warp-amount" value="50" min="-200" max="200" step="5" class="prop-input-xs" title="Porcentagem de Curvatura">
+        <span class="unit-suffix">%</span>
+      </div>
+
+      <button id="btn-fit-text-path" class="seg-btn" title="Ajustar Texto a um Caminho/Linha Selecionada (Fit Text to Path)"><i class="fa-solid fa-route"></i> No Caminho</button>
+      <button id="btn-detach-text-path" class="seg-btn" title="Separar Texto do Caminho" style="display:none;"><i class="fa-solid fa-scissors"></i> Separar</button>
+
+      <div class="prop-divider" style="height: 18px; margin: 0 4px;"></div>
+
+      <button id="btn-text-to-curves" class="seg-btn highlight" title="Converter Texto em Curvas / Nós Editáveis (Ctrl+Q)"><i class="fa-solid fa-draw-polygon"></i> Em Curvas</button>
+    </div>
+
+    <div class="prop-divider"></div>
+
+    <!-- OBJECT SPECIFIC CONTROLS (Active when 1 or more items selected) -->
+    <div class="prop-group" id="prop-object-pos">
+      <div class="input-with-label" title="Posição Horizontal X">
+        <span class="sub-label">X:</span>
+        <input type="number" id="obj-x-input" value="0" step="1" class="prop-input-sm">
+      </div>
+      <div class="input-with-label" title="Posição Vertical Y">
+        <span class="sub-label">Y:</span>
+        <input type="number" id="obj-y-input" value="0" step="1" class="prop-input-sm">
+      </div>
+      <div class="input-with-label" title="Largura do Objeto (L)">
+        <span class="sub-label">L:</span>
+        <input type="number" id="obj-w-input" value="0" min="1" step="1" class="prop-input-sm">
+      </div>
+      <div class="input-with-label" title="Altura do Objeto (A)">
+        <span class="sub-label">A:</span>
+        <input type="number" id="obj-h-input" value="0" min="1" step="1" class="prop-input-sm">
+      </div>
+      <button id="btn-lock-aspect" class="tool-mini-btn active" title="Manter Proporção (Cadeado)"><i class="fa-solid fa-lock"></i></button>
+    </div>
+
+    <div class="prop-divider"></div>
+
+    <div class="prop-group" id="prop-transform">
+      <div class="input-with-label" title="Ângulo de Rotação">
+        <i class="fa-solid fa-rotate-right sub-icon"></i>
+        <input type="number" id="obj-angle-input" value="0" min="-360" max="360" step="1" class="prop-input-xs">
+        <span class="unit-suffix">°</span>
+      </div>
+      <div class="btn-group-segmented">
+        <button id="btn-mirror-h" class="seg-btn" title="Espelhar Horizontalmente (Inverter Traço/Decalque) — Tecla H"><i class="fa-solid fa-arrows-left-right"></i> Espelhar H</button>
+        <button id="btn-mirror-v" class="seg-btn" title="Espelhar Verticalmente — Tecla V"><i class="fa-solid fa-arrows-up-down"></i> Espelhar V</button>
+      </div>
+      <div class="prop-divider" style="height: 18px; margin: 0 4px;"></div>
+      <div class="btn-group-segmented">
+        <button id="btn-group" class="seg-btn" title="Agrupar Objetos Selecionados (Ctrl+G)"><i class="fa-solid fa-object-group"></i> Agrupar (Ctrl+G)</button>
+        <button id="btn-ungroup" class="seg-btn" title="Desagrupar Objeto (Ctrl+U)"><i class="fa-solid fa-object-ungroup"></i> Desagrupar</button>
+      </div>
+    </div>
+
+    <div class="prop-divider"></div>
+
+    <!-- OUTLINE / STROKE -->
+    <div class="prop-group" id="prop-outline">
+      <label title="Espessura do Contorno"><i class="fa-solid fa-pen-nib"></i></label>
+      <select id="sel-stroke-width" class="prop-select-sm">
+        <option value="0">Nenhum</option>
+        <option value="0.2">Linha Mínima</option>
+        <option value="0.5">0.5 pt</option>
+        <option value="1">1 pt</option>
+        <option value="2" selected>2 pt</option>
+        <option value="3">3 pt</option>
+        <option value="5">5 pt</option>
+        <option value="8">8 pt</option>
+        <option value="12">12 pt</option>
+        <option value="20">20 pt</option>
+      </select>
+      <select id="sel-stroke-dash" class="prop-select-sm" title="Estilo de Linha">
+        <option value="solid">Sólida ──────</option>
+        <option value="dashed">Tracejada - - -</option>
+        <option value="dotted">Pontilhada · · ·</option>
+      </select>
+    </div>
+
+    <!-- ALIGN & DISTRIBUTE CONTROLS (Ativo quando 1 ou mais objetos selecionados) -->
+    <div class="prop-group" id="prop-align-controls" style="display:none;">
+      <span class="sub-label"><i class="fa-solid fa-align-left"></i> Alinhar:</span>
+      <div class="btn-group-segmented">
+        <button id="btn-align-left" class="seg-btn" title="Alinhar à Esquerda (L)"><i class="fa-solid fa-align-left"></i> L</button>
+        <button id="btn-align-center-h" class="seg-btn" title="Alinhar Centros Horizontais (C)"><i class="fa-solid fa-arrows-left-right-to-line"></i> C</button>
+        <button id="btn-align-right" class="seg-btn" title="Alinhar à Direita (R)"><i class="fa-solid fa-align-right"></i> R</button>
+        <button id="btn-align-top" class="seg-btn" title="Alinhar pelo Topo (T)"><i class="fa-solid fa-arrows-up-to-line"></i> T</button>
+        <button id="btn-align-center-v" class="seg-btn" title="Alinhar Centros Verticais (E)"><i class="fa-solid fa-arrows-up-down-to-line"></i> E</button>
+        <button id="btn-align-bottom" class="seg-btn" title="Alinhar pela Base (B)"><i class="fa-solid fa-arrows-down-to-line"></i> B</button>
+        <button id="btn-align-page" class="seg-btn" title="Centralizar na Página (P)"><i class="fa-solid fa-crosshairs"></i> P</button>
+      </div>
+      <div class="btn-group-segmented" id="group-distribute-btns" style="display:none;">
+        <button id="btn-distribute-h" class="seg-btn" title="Distribuir Espaçamento Horizontal Uniforme"><i class="fa-solid fa-left-right"></i> H</button>
+        <button id="btn-distribute-v" class="seg-btn" title="Distribuir Espaçamento Vertical Uniforme"><i class="fa-solid fa-up-down"></i> V</button>
+      </div>
+    </div>
+
+    <!-- MODELAGEM / BOOLEAN SHAPING (Soldar, Aparar, Interseção CorelDRAW) -->
+    <div class="prop-group" id="prop-shaping-controls" style="display:none;">
+      <span class="sub-label"><i class="fa-solid fa-shapes"></i> Modelar:</span>
+      <div class="btn-group-segmented">
+        <button id="btn-weld-selected" class="seg-btn highlight" title="Soldar (Weld) — Fundir formas selecionadas em um único contorno"><i class="fa-solid fa-object-ungroup"></i> Soldar</button>
+        <button id="btn-trim-selected" class="seg-btn" title="Aparar (Trim) — Cortar a forma de trás usando a forma da frente"><i class="fa-solid fa-scissors"></i> Aparar</button>
+        <button id="btn-intersect-selected" class="seg-btn" title="Interseção — Criar nova forma na área comum"><i class="fa-solid fa-circle-half-stroke"></i> Interseção</button>
+      </div>
+    </div>
+
+    <!-- SHAPE / NODE CONTROLS (Ativo quando a ferramenta Forma F10 estiver selecionada) -->
+    <div class="prop-group" id="prop-shape-controls" style="display:none;">
+      <button id="btn-node-new-line" class="tool-mini-btn highlight-btn" title="Iniciar Nova Linha de Contorno (ou clique na prancheta para criar nós)">
+        <i class="fa-solid fa-pen-nib"></i> Novo Traço
+      </button>
+      <button id="btn-node-convert-curves" class="tool-mini-btn" title="Converter Objeto em Curvas (Ctrl+Q)">
+        <i class="fa-solid fa-draw-polygon"></i> Curvas (Ctrl+Q)
+      </button>
+      <div class="btn-group-segmented">
+        <button id="btn-node-add" class="seg-btn" title="Adicionar Nó (+)"><i class="fa-solid fa-plus"></i></button>
+        <button id="btn-node-delete" class="seg-btn" title="Excluir Nó Selecionado (Del)"><i class="fa-solid fa-trash"></i></button>
+        <button id="btn-node-join" class="seg-btn" title="Juntar Nós Selecionados (ou unir múltiplos objetos)"><i class="fa-solid fa-link"></i> Juntar Nós</button>
+        <button id="btn-node-close" class="seg-btn highlight" title="Fechar Objeto / Curva (Ligar início e fim com traço)"><i class="fa-solid fa-vector-square"></i> Fechar Objeto</button>
+        <button id="btn-node-break" class="seg-btn" title="Abrir Curva / Separar Nó (Desfaz o fechamento da curva)"><i class="fa-solid fa-link-slash"></i> Abrir Curva</button>
+        <button id="btn-node-to-line" class="seg-btn" title="Converter em Linha Reta"><i class="fa-solid fa-slash"></i> Linha</button>
+        <button id="btn-node-to-curve" class="seg-btn" title="Converter em Curva Suave"><i class="fa-solid fa-wave-square"></i> Curva</button>
+        <button id="btn-node-smooth" class="seg-btn" title="Suavizar Nó (Smooth)"><i class="fa-solid fa-water"></i> Suavizar</button>
+        <button id="btn-node-combine" class="seg-btn" title="Combinar Múltiplos Objetos Selecionados para editar nós juntos (Ctrl+L)"><i class="fa-solid fa-object-group"></i> Combinar (Ctrl+L)</button>
+        <button id="btn-node-no-fill" class="seg-btn" title="Remover Fundo Preto / Linha Pura (Deixar preenchimento transparente)"><i class="fa-solid fa-ban"></i> Sem Fundo</button>
+        <button id="btn-node-reset-crop" class="seg-btn" title="Resetar Recorte da Imagem" style="display:none;"><i class="fa-solid fa-arrow-rotate-left"></i> Resetar</button>
+      </div>
+      <div class="prop-divider" style="height: 18px; margin: 0 4px;"></div>
+      <div class="input-with-label" title="Tamanho de exibição dos nós (auto-ajustável no zoom para ver detalhes do decalque)">
+        <i class="fa-solid fa-circle-dot sub-icon"></i>
+        <select id="sel-node-display-size" class="prop-select-xs" title="Tamanho dos Nós (Diminui no Zoom)">
+          <option value="micro">Nós: Micro (Tatuagem Fina)</option>
+          <option value="small" selected>Nós: Pequeno (Discreto)</option>
+          <option value="medium">Nós: Médio (Normal)</option>
+          <option value="large">Nós: Grande</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- ERASER CONTROLS (Ativo quando a ferramenta Borracha estiver selecionada) -->
+    <div class="prop-group" id="prop-eraser-controls" style="display:none;">
+      <label title="Espessura da Borracha"><i class="fa-solid fa-eraser"></i></label>
+      <span class="sub-label">Tamanho:</span>
+      <input type="range" id="eraser-size-slider" min="5" max="150" value="25" style="width: 70px; accent-color: var(--neon-cyan);">
+      <span id="eraser-size-label" style="font-size: 10px; color: #fff; min-width: 28px;">25 px</span>
+    </div>
+
+    <!-- MEASURE / RULER CONTROLS (Ativo quando a ferramenta Régua M estiver selecionada) -->
+    <div class="prop-group" id="prop-measure-controls" style="display:none;">
+      <span class="sub-label"><i class="fa-solid fa-ruler-combined"></i> Régua:</span>
+      <div class="input-with-label" title="Tamanho Real em Centímetros" style="background: rgba(0,229,255,0.08); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(0,229,255,0.25);">
+        <span class="sub-label" style="color: #94a3b8;">Distância:</span>
+        <span id="measure-prop-length" style="font-weight: 700; color: var(--neon-cyan); font-size: 13px; min-width: 60px;">0.00 cm</span>
+        <span id="measure-prop-mm" style="font-size: 10px; color: #cbd5e1; margin-left: 4px;">(0.0 mm)</span>
+      </div>
+      <div class="input-with-label" title="Largura e Altura Projetas">
+        <span id="measure-prop-dims" style="font-size: 11px; color: #94a3b8;">L: 0.00 cm | A: 0.00 cm</span>
+      </div>
+      <div class="prop-divider" style="height: 18px; margin: 0 4px;"></div>
+      <button id="btn-measure-add-to-canvas" class="tool-mini-btn highlight-btn" title="Fixar esta medição com setas e cotas na arte (imprime e salva junto com o desenho)">
+        <i class="fa-solid fa-stamp"></i> Fixar Cota na Arte
+      </button>
+      <button id="btn-measure-clear" class="tool-mini-btn" title="Limpar medição da tela (Esc)">
+        <i class="fa-solid fa-trash-can"></i> Limpar
+      </button>
+    </div>
+
+    <!-- IMAGE & OBJECT SPECIAL TOOLS (Transparência, Remover Fundo) -->
+    <div class="prop-group" id="prop-fx-tools">
+      <div class="input-with-label" title="Transparência / Opacidade (0% a 100%)">
+        <i class="fa-solid fa-droplet-slash sub-icon"></i>
+        <span class="sub-label">Transp:</span>
+        <input type="range" id="obj-opacity-slider" min="0" max="100" value="100" style="width: 60px; accent-color: var(--neon-cyan);">
+        <span id="obj-opacity-label" style="font-size: 10px; color: #fff; min-width: 28px;">100%</span>
+      </div>
+      <button id="btn-make-tattoo-contour" class="tool-mini-btn" title="Gerar Contorno Externo para Decalque de Tatuagem (Offset Path / Sangria)" style="display:none; background: #262935;">
+        <i class="fa-solid fa-layer-group"></i> Contorno Decalque +
+      </button>
+      <button id="btn-remove-bg" class="tool-mini-btn highlight-btn" title="Remover Fundo da Imagem (IA / Cor Transparente)" style="display:none;">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Remover Fundo
+      </button>
+      <button id="btn-trace-stencil" class="tool-mini-btn highlight-btn" title="Transformar Imagem Colorida em Traço Preto / Decalque de Tatuagem (Redesenho em Linhas)" style="display:none; background: linear-gradient(135deg, #00b4d8, #0077b6);">
+        <i class="fa-solid fa-pen-fancy"></i> Gerar Traço (Decalque)
+      </button>
+      <button id="btn-confirm-crop" class="tool-mini-btn highlight-btn" title="Confirmar Corte (Enter)" style="display:none;">
+        <i class="fa-solid fa-check"></i> Cortar
+      </button>
+      <button id="btn-cancel-crop" class="tool-mini-btn" title="Cancelar Corte (Esc)" style="display:none;">
+        <i class="fa-solid fa-xmark"></i> Cancelar
+      </button>
+    </div>
+
+    <!-- QUICK ALIGN TO PAGE SHORTCUTS -->
+    <div class="prop-group">
+      <div class="prop-divider"></div>
+      <button id="btn-quick-center" class="tool-mini-btn highlight-btn" title="Centralizar na Página (Tecla P)"><i class="fa-solid fa-crosshairs"></i> P</button>
+      <button id="btn-quick-grid" class="tool-mini-btn" title="Ativar/Desativar Grade"><i class="fa-solid fa-border-none"></i></button>
+      <button id="btn-quick-snap" class="tool-mini-btn active" title="Alinhar aos Objetos (Snap)"><i class="fa-solid fa-magnet"></i></button>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-workspace">
+    
+    <!-- LEFT TOOLBOX (Caixa de Ferramentas Corel X7) -->
+    <aside class="toolbox" id="toolbox">
+      <button class="tool-btn active" data-tool="pick" id="tool-pick" title="Ferramenta Seleção (Barra de Espaço)">
+        <i class="fa-solid fa-arrow-pointer"></i>
+        <span class="tool-badge">Pick</span>
+      </button>
+
+      <button class="tool-btn" data-tool="shape" id="tool-shape" title="Ferramenta Forma / Edição de Nós (F10)">
+        <i class="fa-solid fa-bezier-curve"></i>
+        <span class="tool-badge">F10</span>
+      </button>
+
+      <button class="tool-btn" data-tool="crop" id="tool-crop" title="Ferramenta Cortar / Faca">
+        <i class="fa-solid fa-crop-simple"></i>
+      </button>
+
+      <button class="tool-btn" data-tool="eraser" id="tool-eraser" title="Ferramenta Borracha (X)">
+        <i class="fa-solid fa-eraser"></i>
+        <span class="tool-badge">X</span>
+      </button>
+
+      <button class="tool-btn" data-tool="magic-brush" id="tool-magic-brush" title="Pincel Mágico (Removedor Inteligente de Fundo)">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span class="tool-badge">W</span>
+      </button>
+
+      <button class="tool-btn" data-tool="zoom" id="tool-zoom" title="Ferramenta Zoom (Z / H para Mão Pan)">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span class="tool-badge">Z</span>
+      </button>
+
+      <button class="tool-btn" data-tool="freehand" id="tool-freehand" title="Mão Livre (F5)">
+        <i class="fa-solid fa-pencil"></i>
+        <span class="tool-badge">F5</span>
+      </button>
+
+      <button class="tool-btn" data-tool="bezier" id="tool-bezier" title="Caneta Bézier / Curvas Vetoriais">
+        <i class="fa-solid fa-pen-nib"></i>
+      </button>
+
+      <button class="tool-btn" data-tool="rect" id="tool-rect" title="Retângulo (F6)">
+        <i class="fa-regular fa-square"></i>
+        <span class="tool-badge">F6</span>
+      </button>
+
+      <button class="tool-btn" data-tool="ellipse" id="tool-ellipse" title="Elipse / Círculo (F7)">
+        <i class="fa-regular fa-circle"></i>
+        <span class="tool-badge">F7</span>
+      </button>
+
+      <button class="tool-btn" data-tool="polygon" id="tool-polygon" title="Polígono / Estrela (Y)">
+        <i class="fa-solid fa-star"></i>
+        <span class="tool-badge">Y</span>
+      </button>
+
+      <button class="tool-btn" data-tool="text" id="tool-text" title="Texto Artístico (F8)">
+        <i class="fa-solid fa-font"></i>
+        <span class="tool-badge">F8</span>
+      </button>
+
+      <button class="tool-btn" data-tool="contour" id="tool-contour" title="Contorno Interativo / Efeito Decalque">
+        <i class="fa-solid fa-layer-group"></i>
+      </button>
+
+      <button class="tool-btn" data-tool="eyedropper" id="tool-eyedropper" title="Conta-gotas de Cor">
+        <i class="fa-solid fa-eye-dropper"></i>
+      </button>
+
+      <button class="tool-btn" data-tool="fill" id="tool-fill" title="Preenchimento Interativo (G)">
+        <i class="fa-solid fa-fill-drip"></i>
+        <span class="tool-badge">G</span>
+      </button>
+
+      <button class="tool-btn" data-tool="measure" id="tool-measure" title="Ferramenta Régua / Medir Tamanho Real em cm (M)">
+        <i class="fa-solid fa-ruler-combined"></i>
+        <span class="tool-badge">M</span>
+      </button>
+      
+      <div class="toolbox-sep"></div>
+
+      <!-- Quick Active Color Indicators in Toolbox -->
+      <div class="active-color-swatches" title="Preenchimento (Esquerdo) e Contorno (Direito)">
+        <div class="swatch-preview fill-swatch-box" id="toolbox-fill-swatch" title="Cor de Preenchimento Atual"></div>
+        <div class="swatch-preview stroke-swatch-box" id="toolbox-stroke-swatch" title="Cor de Contorno Atual"></div>
+      </div>
+    </aside>
+
+    <!-- CENTER ARTBOARD WITH RULERS -->
+    <div class="artboard-viewport-container" id="artboard-viewport-container">
+      
+      <!-- TOP CORNER (Ruler Intersection) -->
+      <div class="ruler-corner" id="ruler-corner" title="Origem (0, 0)">
+        <i class="fa-solid fa-crosshairs"></i>
+      </div>
+
+      <!-- TOP HORIZONTAL RULER -->
+      <div class="ruler-horizontal-container">
+        <canvas id="ruler-horizontal" class="ruler-canvas"></canvas>
+      </div>
+
+      <!-- LEFT VERTICAL RULER -->
+      <div class="ruler-vertical-container">
+        <canvas id="ruler-vertical" class="ruler-canvas"></canvas>
+      </div>
+
+      <!-- SCROLLABLE & ZOOMABLE CANVAS VIEWPORT -->
+      <div class="canvas-viewport" id="canvas-viewport">
+        <div class="canvas-workspace-area" id="canvas-workspace">
+          <!-- SVG Canvas Area with Drop Shadow (Simulating the Corel Page Artboard) -->
+          <div class="artboard-page-wrapper" id="page-wrapper">
+            <svg id="vector-canvas" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+              <!-- Background paper rect -->
+              <defs>
+                <!-- Grid pattern -->
+                <pattern id="canvas-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(0, 0, 0, 0.08)" stroke-width="1"/>
+                </pattern>
+                <!-- Neon glow filter -->
+                <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <!-- Soft drop shadow -->
+                <filter id="corel-shadow" x="-10%" y="-10%" width="130%" height="130%">
+                  <feDropShadow dx="3" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.6"/>
+                </filter>
+              </defs>
+
+              <!-- Background Grid Layer -->
+              <rect id="bg-grid-rect" width="100%" height="100%" fill="url(#canvas-grid-pattern)" style="pointer-events: none; opacity: 0;"></rect>
+
+              <!-- MAIN OBJECTS ROOT LAYER -->
+              <g id="drawing-objects-layer"></g>
+
+              <!-- GUIDELINES LAYER (Linhas-guia puxadas da régua) -->
+              <g id="guidelines-layer"></g>
+
+              <!-- SELECTION / TRANSFORM HANDLES OVERLAY -->
+              <g id="transform-overlay-layer"></g>
+
+              <!-- LIVE DRAWING PREVIEW LAYER -->
+              <g id="drawing-preview-layer"></g>
+
+              <!-- MEASURE / RULER DIMENSION OVERLAY LAYER -->
+              <g id="measure-overlay-layer"></g>
+
+              <!-- SMART SNAPPING ALIGNMENT GUIDES OVERLAY -->
+              <g id="snap-indicators-layer" pointer-events="none"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      
+      <!-- FLOATING ZOOM CONTROLLER -->
+      <div class="zoom-floating-pill">
+        <button id="btn-zoom-minus" title="Diminuir Zoom"><i class="fa-solid fa-minus"></i></button>
+        <span id="zoom-level-label">100%</span>
+        <button id="btn-zoom-plus" title="Aumentar Zoom"><i class="fa-solid fa-plus"></i></button>
+        <button id="btn-zoom-reset" title="Ajustar à Página"><i class="fa-solid fa-expand"></i></button>
+      </div>
+    </div>
+
+    <!-- RIGHT DOCKER PANEL (Paleta de Cores & Gerenciador de Objetos) -->
+    <aside class="corel-palette-panel" id="corel-palette-panel">
+      <!-- DOCKER TABS HEADER (COREL X7 DOCKERS) -->
+      <div class="docker-tabs-header">
+        <button class="docker-tab-btn active" id="tab-btn-palette" title="Paleta de Cores CorelDRAW">
+          <i class="fa-solid fa-palette"></i> <span class="docker-tab-title">Cores</span>
+        </button>
+        <button class="docker-tab-btn" id="tab-btn-objects" title="Gerenciador de Objetos / Camadas (CorelDRAW Object Manager)">
+          <i class="fa-solid fa-layer-group"></i> <span class="docker-tab-title">Camadas (<b id="objects-count-badge">0</b>)</span>
+        </button>
+        <button class="palette-toggle-btn" id="btn-palette-dock" title="Expandir/Minimizar Painel Lateral"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <!-- VIEW 1: PALETA DE CORES -->
+      <div class="docker-view-pane" id="docker-pane-palette">
+        <div class="palette-instructions-tip">
+          <span><i class="fa-regular fa-hand-pointer"></i> <b>Esq:</b> Preenchimento</span>
+          <span><i class="fa-solid fa-hand-pointer"></i> <b>Dir:</b> Contorno</span>
+        </div>
+
+        <div class="swatches-scroll-container" id="swatches-container">
+          <!-- Swatches gerados dinamicamente -->
+        </div>
+
+        <div class="palette-bottom-tools">
+          <label for="native-color-picker" class="custom-color-btn" title="Misturador de Cores / RGB Personalizado">
+            <i class="fa-solid fa-palette"></i>
+          </label>
+          <input type="color" id="native-color-picker" value="#00e5ff" style="display:none">
+        </div>
+      </div>
+
+      <!-- VIEW 2: GERENCIADOR DE OBJETOS / CAMADAS (COREL OBJECT MANAGER) -->
+      <div class="docker-view-pane" id="docker-pane-objects" style="display: none;">
+        <div class="objects-manager-toolbar">
+          <button class="tool-mini-btn" id="btn-layer-order-up" title="Avançar Um (Ctrl+PgUp)"><i class="fa-solid fa-arrow-up"></i></button>
+          <button class="tool-mini-btn" id="btn-layer-order-down" title="Recuar Um (Ctrl+PgDn)"><i class="fa-solid fa-arrow-down"></i></button>
+          <button class="tool-mini-btn" id="btn-layer-duplicate" title="Duplicar Objeto (Ctrl+D)"><i class="fa-solid fa-clone"></i></button>
+          <button class="tool-mini-btn danger" id="btn-layer-delete" title="Excluir Objeto (Del)"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <div class="objects-tree-list" id="objects-tree-list">
+          <!-- Lista dinâmica de camadas/objetos -->
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- BOTTOM STATUS & PAGE BAR -->
+  <footer class="app-status-bar">
+    <div class="status-left">
+      <!-- Page Navigation (Corel Style) -->
+      <div class="page-navigator">
+        <button class="page-nav-btn" id="btn-page-prev" title="Página Anterior"><i class="fa-solid fa-caret-left"></i></button>
+        <span class="page-index-label" id="page-index-label">Página 1 de 1</span>
+        <button class="page-nav-btn" id="btn-page-next" title="Próxima Página"><i class="fa-solid fa-caret-right"></i></button>
+        <button class="page-add-btn" id="btn-page-add" title="Adicionar Nova Página"><i class="fa-solid fa-plus"></i></button>
+      </div>
+
+      <div class="status-divider"></div>
+
+      <!-- Object Count & Status -->
+      <span class="status-text" id="status-selection-text">Nenhum objeto selecionado</span>
+    </div>
+
+    <div class="status-right">
+      <!-- Cursor Coordinates in Millimeters / Pixels -->
+      <div class="coords-display" id="coords-display">
+        <span>X: <b id="coord-x">0.0 mm</b></span>
+        <span>Y: <b id="coord-y">0.0 mm</b></span>
+      </div>
+
+      <div class="status-divider"></div>
+
+      <!-- Active Stroke & Fill Preview -->
+      <div class="status-swatch-box" title="Cor de Preenchimento Ativa">
+        <span class="swatch-lbl">Preench:</span>
+        <div class="status-swatch" id="status-fill-indicator" style="background-color: #00e5ff;"></div>
+      </div>
+      <div class="status-swatch-box" title="Cor de Contorno Ativa">
+        <span class="swatch-lbl">Contorno:</span>
+        <div class="status-swatch" id="status-stroke-indicator" style="background-color: #ffffff;"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL EXPORT DIALOG -->
+  <div class="modal-backdrop" id="export-modal" style="display:none;">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-title"><i class="fa-solid fa-file-export"></i> Exportar Desenho — 2T Draw</div>
+        <button class="modal-close-btn" id="btn-close-export">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <label>Nome do Arquivo:</label>
+          <input type="text" id="export-filename" class="modal-input" value="2TDraw_Arte" placeholder="Nome do arquivo..." style="width: 100%; padding: 7px 10px; background: #23252c; border: 1px solid #3d4150; border-radius: 4px; color: #fff; font-size: 13px;">
+        </div>
+        <div class="form-row">
+          <label>Formato de Exportação:</label>
+          <select id="export-format" class="modal-select">
+            <option value="png" selected>PNG de Alta Definição (Fundo Transparente / Decalque)</option>
+            <option value="png-white">PNG com Fundo Branco (Impressão)</option>
+            <option value="svg">Vetor SVG (Curvas Editáveis / Impressora Plotter)</option>
+            <option value="jpg">Imagem JPEG</option>
+          </select>
+        </div>
+        <div class="form-row" id="export-dpi-row">
+          <label>Resolução (DPI):</label>
+          <select id="export-dpi" class="modal-select">
+            <option value="1">96 DPI (Tela Web)</option>
+            <option value="2">150 DPI (Rascunho Rápido)</option>
+            <option value="3.125" selected>300 DPI (Qualidade Fotográfica / Decalque Tattoo)</option>
+            <option value="6.25">600 DPI (Ultra Definição)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Área a Exportar:</label>
+          <select id="export-scope" class="modal-select">
+            <option value="page" selected>Página Inteira</option>
+            <option value="selection">Apenas Objetos Selecionados</option>
+            <option value="drawing">Todos os Desenhos (Ajustado)</option>
+          </select>
+        </div>
+        <div class="export-preview-box">
+          <div class="preview-stat">Dimensões Estimadas: <b id="export-dims-preview">2480 x 3508 px</b></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="btn-cancel-export">Cancelar</button>
+        <button class="btn-primary" id="btn-confirm-export"><i class="fa-solid fa-folder-open"></i> Escolher Pasta e Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SHORTCUTS / AJUDA -->
+  <div class="modal-backdrop" id="help-modal" style="display:none;">
+    <div class="modal-window modal-lg">
+      <div class="modal-header">
+        <div class="modal-title"><i class="fa-regular fa-keyboard"></i> Atalhos de Teclado do 2T Draw</div>
+        <button class="modal-close-btn" id="btn-close-help">&times;</button>
+      </div>
+      <div class="modal-body help-grid">
+        <div class="help-section">
+          <h4>Ferramentas</h4>
+          <p><kbd>Espaço</kbd> Alterna para Seleção (Pick)</p>
+          <p><kbd>F10</kbd> Ferramenta Forma / Nós</p>
+          <p><kbd>F6</kbd> Retângulo</p>
+          <p><kbd>F7</kbd> Elipse</p>
+          <p><kbd>F8</kbd> Texto Artístico</p>
+          <p><kbd>F5</kbd> Mão Livre</p>
+          <p><kbd>Z</kbd> Zoom</p>
+        </div>
+        <div class="help-section">
+          <h4>Alinhamento & Distribuição</h4>
+          <p><kbd>P</kbd> Centralizar na Página</p>
+          <p><kbd>C</kbd> Alinhar Centros Horizontais</p>
+          <p><kbd>E</kbd> Alinhar Centros Verticais</p>
+          <p><kbd>Ctrl + G</kbd> Agrupar</p>
+          <p><kbd>Ctrl + U</kbd> Desagrupar</p>
+        </div>
+        <div class="help-section">
+          <h4>Edição & Cores</h4>
+          <p><b>Clique com Botão Esquerdo:</b> Preenchimento</p>
+          <p><b>Clique com Botão Direito:</b> Contorno</p>
+          <p><kbd>Ctrl + D</kbd> Duplicar Objeto</p>
+          <p><kbd>Ctrl + Z</kbd> Desfazer</p>
+          <p><kbd>Ctrl + Y</kbd> Refazer</p>
+          <p><kbd>Delete</kbd> Excluir Seleção</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btn-close-help-confirm">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PINCEL MÁGICO STUDIO & REMOVEDOR INTELIGENTE DE FUNDO -->
+  <div class="modal-backdrop" id="remove-bg-modal" style="display:none;">
+    <div class="modal-window modal-lg" style="width: 820px; max-width: 96vw;">
+      <div class="modal-header">
+        <div class="modal-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Pincel Mágico — Apagador Inteligente de Fundo</div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button class="tool-mini-btn" id="btn-remover-undo" title="Desfazer (Ctrl+Z)"><i class="fa-solid fa-rotate-left"></i> Desfazer</button>
+          <button class="tool-mini-btn" id="btn-remover-redo" title="Refazer (Ctrl+Y)"><i class="fa-solid fa-rotate-right"></i> Refazer</button>
+          <button class="modal-close-btn" id="btn-close-remove-bg">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="gap: 10px;">
+        
+        <!-- HEADER DE MODOS (Pincel Mágico vs Varinha/Cores vs Borracha Manual) -->
+        <div class="remover-mode-tabs">
+          <button class="mode-tab-btn active" id="tab-mode-brush"><i class="fa-solid fa-wand-magic-sparkles"></i> Pincel Mágico (Apagador Inteligente)</button>
+          <button class="mode-tab-btn" id="tab-mode-magic"><i class="fa-solid fa-palette"></i> Varinha & Escala de Cores</button>
+          <button class="mode-tab-btn" id="tab-mode-manual"><i class="fa-solid fa-eraser"></i> Borracha Manual & Recuperar</button>
+          <div style="flex:1;"></div>
+          <button class="tool-mini-btn highlight-btn" id="btn-auto-clean-stencil" title="Remove o fundo branco/claro do desenho instantaneamente mantendo os traços pretos perfeitos!">
+            <i class="fa-solid fa-bolt"></i> Auto-Limpar Decalque (Fundo Branco)
+          </button>
+        </div>
+
+        <!-- WORKSPACE INTERATIVO -->
+        <div class="bg-remover-workspace" style="height: 420px;">
+          <div class="bg-preview-pane">
+            <div class="pane-tag" id="remover-instruction-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Pressione e passe o Pincel Mágico sobre o fundo. A cor sob a mira é apagada, protegendo o desenho!</div>
+            <div class="canvas-checkerboard-wrap" id="remover-canvas-wrap">
+              <canvas id="remover-preview-canvas"></canvas>
+            </div>
+            <div class="remover-zoom-bar">
+              <span id="remover-zoom-lbl"><i class="fa-solid fa-magnifying-glass"></i> Zoom: 100%</span>
+              <button class="tool-mini-btn" id="btn-remover-zoom-in" title="Aumentar Zoom"><i class="fa-solid fa-plus"></i></button>
+              <button class="tool-mini-btn" id="btn-remover-zoom-out" title="Diminuir Zoom"><i class="fa-solid fa-minus"></i></button>
+              <button class="tool-mini-btn" id="btn-remover-zoom-fit" title="Ajustar à Tela"><i class="fa-solid fa-expand"></i> Ajustar</button>
+              <span style="font-size: 10px; color: var(--text-dim); margin-left: 6px;">Dica: Rolar o scroll do mouse dá zoom</span>
+            </div>
+          </div>
+          
+          <!-- CONTROLES LATERAIS -->
+          <div class="bg-controls-pane" style="width: 250px; flex: none;">
+            
+            <!-- PAINEL 1: PINCEL MÁGICO (APAGADOR INTELIGENTE) -->
+            <div id="pane-brush-controls">
+              <label class="control-section-lbl">Ajustes do Pincel Mágico:</label>
+              
+              <div class="form-row">
+                <label>Tamanho do Pincel: <b id="lbl-brush-size">28 px</b></label>
+                <input type="range" id="rng-brush-size" min="4" max="180" value="28" style="accent-color: var(--neon-cyan);">
+              </div>
+
+              <div class="form-row">
+                <label>Tolerância de Cor: <b id="lbl-magic-tolerance">25%</b></label>
+                <input type="range" id="rng-magic-tolerance" min="2" max="90" value="25" style="accent-color: var(--neon-cyan);">
+                <span class="sub-hint" style="font-size: 10px; color: var(--text-dim); margin-top: 2px;">Tolerância maior apaga sombras e degradês próximos.</span>
+              </div>
+
+              <div class="form-row">
+                <label>Modo de Amostragem:</label>
+                <div class="btn-group-segmented" style="width: 100%;">
+                  <button class="seg-btn active" id="btn-sample-continuous" style="flex:1;" title="Atualiza a cor a ser apagada continuamente conforme o mouse se move"><i class="fa-solid fa-arrows-spin"></i> Contínua</button>
+                  <button class="seg-btn" id="btn-sample-once" style="flex:1;" title="Trava a cor do ponto onde você clicou e apaga apenas ela"><i class="fa-solid fa-crosshairs"></i> Ao Clicar</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label>Suavização de Bordas (Feather): <b id="lbl-brush-hardness">Suave</b></label>
+                <input type="range" id="rng-brush-hardness" min="0" max="100" value="70" style="accent-color: var(--neon-cyan);">
+              </div>
+            </div>
+
+            <!-- PAINEL 2: VARINHA MÁGICA & ESCALA DE CORES -->
+            <div id="pane-color-controls" style="display:none;">
+              <label class="control-section-lbl">Varinha Mágica (Clique no Fundo):</label>
+              <div class="form-row">
+                <span style="font-size: 11px; color: var(--text-secondary);"><i class="fa-solid fa-hand-pointer"></i> Clique em qualquer ponto do fundo na imagem para apagar toda a área contínua.</span>
+              </div>
+
+              <div class="form-row">
+                <label>Tolerância da Varinha: <b id="lbl-bg-tolerance">25%</b></label>
+                <input type="range" id="rng-bg-tolerance" min="2" max="90" value="25" style="accent-color: var(--neon-cyan);">
+              </div>
+
+              <div class="form-row" style="margin-top: 6px;">
+                <label class="control-section-lbl">Cores Detectadas na Imagem:</label>
+                <div class="palette-swatches-grid" id="detected-colors-palette" title="Clique em uma cor para selecioná-la"></div>
+              </div>
+
+              <div class="picked-color-card">
+                <div class="color-chip" id="picked-color-chip" style="background-color: #ffffff;"></div>
+                <div class="color-meta">
+                  <span class="meta-title">Cor Selecionada:</span>
+                  <b id="picked-color-hex">#FFFFFF</b>
+                </div>
+                <button class="tool-mini-btn" id="btn-erase-picked-color" title="Apagar todas as áreas desta cor na imagem inteira"><i class="fa-solid fa-trash"></i> Apagar</button>
+              </div>
+            </div>
+
+            <!-- PAINEL 3: BORRACHA MANUAL & RESTAURADOR -->
+            <div id="pane-manual-controls" style="display:none;">
+              <label class="control-section-lbl">Ferramentas Manuais:</label>
+              <div class="btn-group-segmented" style="width: 100%; margin-bottom: 8px;">
+                <button class="seg-btn active" id="btn-manual-eraser" style="flex:1;" title="Apaga tudo por onde passar sem filtro de cor"><i class="fa-solid fa-eraser"></i> Borracha</button>
+                <button class="seg-btn" id="btn-manual-restore" style="flex:1;" title="Recupera a imagem original onde pintar"><i class="fa-solid fa-paintbrush"></i> Recuperar</button>
+              </div>
+
+              <div class="form-row">
+                <label>Tamanho da Borracha/Pincel: <b id="lbl-manual-size">25 px</b></label>
+                <input type="range" id="rng-manual-size" min="3" max="150" value="25" style="accent-color: var(--neon-cyan);">
+              </div>
+
+              <div class="form-row" style="margin-top: 10px;">
+                <button class="tool-mini-btn danger-btn" id="btn-reset-original-img" style="width: 100%; justify-content: center;">
+                  <i class="fa-solid fa-arrow-rotate-left"></i> Restaurar Imagem Original
+                </button>
+              </div>
+            </div>
+
+            <div class="prop-divider" style="width:100%; height:1px; margin: 4px 0;"></div>
+
+            <!-- Fundo de visualização -->
+            <div class="form-row">
+              <label>Fundo de Inspeção:</label>
+              <select id="sel-preview-render-mode" class="modal-select">
+                <option value="transparent" selected>Xadrez Transparente</option>
+                <option value="bg-black">Fundo Preto Sólido (Bordas Claras)</option>
+                <option value="bg-white">Fundo Branco Sólido (Bordas Escuras)</option>
+                <option value="bg-green">Fundo Verde Neon (Alto Contraste)</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="btn-cancel-remove-bg">Cancelar</button>
+        <button class="btn-primary" id="btn-confirm-remove-bg"><i class="fa-solid fa-check"></i> Aplicar e Salvar no Desenho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ESTÚDIO DE DECALQUE / TRANSFORMAR EM TRAÇO PRETO -->
+  <div class="modal-backdrop" id="stencil-studio-modal" style="display:none;">
+    <div class="modal-window modal-lg" style="width: 860px; max-width: 96vw;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-pen-fancy"></i> Estúdio de Traço & Decalque — Transformar Foto em Linhas Pretas
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button class="tool-mini-btn" id="btn-stencil-compare" title="Segure para ver a imagem original colorida"><i class="fa-solid fa-eye"></i> Ver Original</button>
+          <button class="modal-close-btn" id="btn-close-stencil-modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="gap: 12px;">
+        
+        <!-- WORKSPACE DO ESTÚDIO DE TRAÇO -->
+        <div class="bg-remover-workspace" style="height: 440px;">
+          <!-- PANE DE PRÉ-VISUALIZAÇÃO AO VIVO -->
+          <div class="bg-preview-pane">
+            <div class="pane-tag" id="stencil-instruction-tag">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Ajuste a espessura e sensibilidade ao lado para calibrar o traço do decalque
+            </div>
+            <div class="canvas-checkerboard-wrap" id="stencil-canvas-wrap">
+              <canvas id="stencil-preview-canvas"></canvas>
+            </div>
+            <div class="remover-zoom-bar">
+              <span id="stencil-zoom-lbl"><i class="fa-solid fa-magnifying-glass"></i> Zoom: 100%</span>
+              <button class="tool-mini-btn" id="btn-stencil-zoom-in" title="Aumentar Zoom"><i class="fa-solid fa-plus"></i></button>
+              <button class="tool-mini-btn" id="btn-stencil-zoom-out" title="Diminuir Zoom"><i class="fa-solid fa-minus"></i></button>
+              <button class="tool-mini-btn" id="btn-stencil-zoom-fit" title="Ajustar à Tela"><i class="fa-solid fa-expand"></i> Ajustar</button>
+              <div style="flex: 1;"></div>
+              <span style="font-size: 11px; color: var(--text-dim); margin-right: 4px;"><i class="fa-solid fa-layer-group"></i> Fundo:</span>
+              <button class="tool-mini-btn btn-stencil-bg-toggle active" data-bg="bg-white" title="Papel Branco (Máxima visibilidade do traço)"><i class="fa-solid fa-file"></i> Branco</button>
+              <button class="tool-mini-btn btn-stencil-bg-toggle" data-bg="bg-skin" title="Tom de Pele Realista"><i class="fa-solid fa-hand"></i> Pele</button>
+              <button class="tool-mini-btn btn-stencil-bg-toggle" data-bg="transparent" title="Xadrez Transparente"><i class="fa-solid fa-border-none"></i> Xadrez</button>
+            </div>
+          </div>
+          
+          <!-- CONTROLES LATERAIS -->
+          <div class="bg-controls-pane" style="width: 275px; flex: none;">
+            
+            <label class="control-section-lbl">Estilo do Traço:</label>
+            <div class="btn-group-segmented" style="width: 100%; margin-bottom: 8px;">
+              <button class="seg-btn active" id="btn-style-contour" style="flex:1;" title="Traços nítidos de decalque / caneta"><i class="fa-solid fa-pen"></i> Contorno</button>
+              <button class="seg-btn" id="btn-style-sketch" style="flex:1;" title="Traço artístico com detalhes e sombras"><i class="fa-solid fa-pencil"></i> Desenho</button>
+              <button class="seg-btn" id="btn-style-bold" style="flex:1;" title="Traço grosso de alto impacto"><i class="fa-solid fa-highlighter"></i> Bold</button>
+            </div>
+
+            <div class="form-row">
+              <label>Espessura do Traço: <b id="lbl-stencil-thickness">Médio (3)</b></label>
+              <input type="range" id="rng-stencil-thickness" min="1" max="8" value="3" style="accent-color: var(--neon-cyan);">
+              <span class="sub-hint" style="font-size: 10px; color: var(--text-dim);">1 = Traço 3RL Fino, 3 = Padrão 7RL, 6+ = Bold</span>
+            </div>
+
+            <div class="form-row">
+              <label>Sensibilidade de Detalhe: <b id="lbl-stencil-detail">60%</b></label>
+              <input type="range" id="rng-stencil-detail" min="10" max="95" value="60" style="accent-color: var(--neon-cyan);">
+              <span class="sub-hint" style="font-size: 10px; color: var(--text-dim);">Menor = Só contornos principais. Maior = Mais linhas.</span>
+            </div>
+
+            <div class="form-row">
+              <label>Intensidade / Escuridão do Traço: <b id="lbl-stencil-darkness">85%</b></label>
+              <input type="range" id="rng-stencil-darkness" min="20" max="100" value="85" style="accent-color: var(--neon-cyan);">
+            </div>
+
+            <div class="form-row">
+              <label>Limpeza de Ruído / Manchas: <b id="lbl-stencil-denoise">3 px</b></label>
+              <input type="range" id="rng-stencil-denoise" min="0" max="10" value="3" style="accent-color: var(--neon-cyan);">
+              <span class="sub-hint" style="font-size: 10px; color: var(--text-dim);">Elimina sujeiras e sombras indesejadas da foto.</span>
+            </div>
+
+            <div class="prop-divider" style="width:100%; height:1px; margin: 6px 0;"></div>
+
+            <div class="form-row">
+              <label>Fundo de Saída:</label>
+              <select id="sel-stencil-bg-mode" class="modal-select">
+                <option value="transparent" selected>Fundo Transparente (Ideal para Decalque)</option>
+                <option value="white">Fundo Branco (Papel para Impressão)</option>
+              </select>
+            </div>
+
+            <div class="form-row" style="margin-top: 4px;">
+              <label>Fundo de Inspeção da Tela:</label>
+              <select id="sel-stencil-preview-bg" class="modal-select">
+                <option value="bg-white" selected>Papel Branco (Recomendado)</option>
+                <option value="bg-skin">Tom de Pele (Tatuagem)</option>
+                <option value="transparent">Xadrez Transparente</option>
+                <option value="bg-black">Fundo Escuro</option>
+                <option value="bg-green">Verde Neon</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button class="btn-cancel" id="btn-cancel-stencil-modal">Cancelar</button>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-primary highlight-btn" id="btn-apply-stencil-image">
+            <i class="fa-solid fa-check"></i> Aplicar Traço / Decalque (Fiel à Pré-Visualização)
+          </button>
+          <button class="btn-primary" id="btn-vectorize-stencil" style="background: #2a2e3d; border-color: #4a5168;">
+            <i class="fa-solid fa-bezier-curve"></i> Vetorizar Traço (Curvas F10)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT-CLICK CONTEXT MENU PARA NÓS E SEGMENTOS (COREL X7 F10) -->
+  <div class="context-menu" id="node-context-menu" style="display: none;">
+    <div class="context-menu-header" id="ctx-node-header-title">Edição de Nós (F10)</div>
+    <div class="divider"></div>
+    <div id="ctx-node-segment-actions">
+      <button class="ctx-item" id="ctx-node-add-here"><i class="fa-solid fa-plus"></i> Adicionar Nó Aqui</button>
+      <button class="ctx-item" id="ctx-node-to-curve"><i class="fa-solid fa-wave-square"></i> Em Curva (Bézier)</button>
+      <button class="ctx-item" id="ctx-node-to-line"><i class="fa-solid fa-slash"></i> Em Linha Reta</button>
+      <button class="ctx-item" id="ctx-node-smooth-curve"><i class="fa-solid fa-bezier-curve"></i> Suavizar Curva</button>
+      <div class="divider"></div>
+    </div>
+    <div id="ctx-node-handle-actions">
+      <button class="ctx-item" id="ctx-node-add"><i class="fa-solid fa-plus"></i> Adicionar Nó</button>
+      <button class="ctx-item danger" id="ctx-node-delete"><i class="fa-solid fa-trash"></i> Excluir Nó <span>Del</span></button>
+      <button class="ctx-item highlight" id="ctx-node-join"><i class="fa-solid fa-link"></i> Juntar Nós Selecionados <span>Ctrl+J</span></button>
+      <button class="ctx-item" id="ctx-node-close-curve"><i class="fa-solid fa-vector-square"></i> Fechar Objeto / Curva</button>
+      <button class="ctx-item" id="ctx-node-break"><i class="fa-solid fa-link-slash"></i> Abrir Curva / Separar Nós</button>
+      <div class="divider"></div>
+      <button class="ctx-item" id="ctx-node-smooth"><i class="fa-solid fa-water"></i> Suavizar Nó (Smooth)</button>
+      <button class="ctx-item" id="ctx-node-cusp"><i class="fa-solid fa-draw-polygon"></i> Nó Cúspide (Canto Vivo)</button>
+      <button class="ctx-item" id="ctx-node-symm"><i class="fa-solid fa-scale-balanced"></i> Nó Simétrico</button>
+      <div class="divider"></div>
+    </div>
+    <button class="ctx-item" id="ctx-node-combine"><i class="fa-solid fa-object-group"></i> Combinar Objetos <span>Ctrl+L</span></button>
+    <button class="ctx-item" id="ctx-node-all-curves"><i class="fa-solid fa-shapes"></i> Converter Tudo em Curvas <span>Ctrl+Q</span></button>
+    <button class="ctx-item" id="ctx-node-reset-crop" style="display: none;"><i class="fa-solid fa-arrow-rotate-left"></i> Resetar Enquadramento</button>
+  </div>
+
+  <!-- RIGHT-CLICK CONTEXT MENU (Menu de Ferramentas com Botão Direito) -->
+  <div class="context-menu" id="canvas-context-menu" style="display: none;">
+    <div class="context-menu-header" id="ctx-header-title">Opções do Objeto</div>
+    <div class="divider"></div>
+    <button class="ctx-item" id="ctx-join-nodes-general"><i class="fa-solid fa-link"></i> Juntar Nós / Fechar Objeto <span>Ctrl+J</span></button>
+    <button class="ctx-item" id="ctx-close-curve-general"><i class="fa-solid fa-vector-square"></i> Fechar Objeto / Curva</button>
+    <button class="ctx-item" id="ctx-combine-objects"><i class="fa-solid fa-object-group"></i> Combinar Objetos (Unir Curvas) <span>Ctrl+L</span></button>
+    <div class="divider"></div>
+    <button class="ctx-item" id="ctx-trace-stencil"><i class="fa-solid fa-pen-fancy"></i> Gerar Traço / Decalque (Linhas Pretas)</button>
+    <button class="ctx-item" id="ctx-convert-curves"><i class="fa-solid fa-draw-polygon"></i> Converter em Curvas <span>Ctrl+Q</span></button>
+    <button class="ctx-item" id="ctx-edit-nodes"><i class="fa-solid fa-bezier-curve"></i> Editar Nós do Objeto <span>F10</span></button>
+    <button class="ctx-item" id="ctx-remove-bg"><i class="fa-solid fa-wand-magic-sparkles"></i> Pincel Mágico (Remover Fundo) <span>W</span></button>
+    <button class="ctx-item" id="ctx-eraser"><i class="fa-solid fa-eraser"></i> Ferramenta Borracha <span>X</span></button>
+    <div class="ctx-slider-row">
+      <span><i class="fa-solid fa-droplet-slash"></i> Transparência:</span>
+      <input type="range" id="ctx-opacity-slider" min="0" max="100" value="100">
+      <b id="ctx-opacity-val">100%</b>
+    </div>
+    <button class="ctx-item" id="ctx-crop"><i class="fa-solid fa-crop-simple"></i> Cortar Objeto / Imagem <span>Enter</span></button>
+    <div class="divider"></div>
+    <button class="ctx-item" id="ctx-group"><i class="fa-solid fa-object-group"></i> Agrupar Objetos <span>Ctrl+G</span></button>
+    <button class="ctx-item" id="ctx-ungroup"><i class="fa-solid fa-object-ungroup"></i> Desagrupar <span>Ctrl+U</span></button>
+    <div class="divider"></div>
+    <button class="ctx-item" id="ctx-center-p"><i class="fa-solid fa-crosshairs"></i> Centralizar na Página <span>P</span></button>
+    <button class="ctx-item" id="ctx-mirror-h"><i class="fa-solid fa-arrows-left-right"></i> Espelhar Horizontal <span>H</span></button>
+    <button class="ctx-item" id="ctx-mirror-v"><i class="fa-solid fa-arrows-up-down"></i> Espelhar Vertical <span>V</span></button>
+    <div class="divider"></div>
+    <button class="ctx-item" id="ctx-duplicate"><i class="fa-solid fa-clone"></i> Duplicar <span>Ctrl+D</span></button>
+    <button class="ctx-item" id="ctx-order-front"><i class="fa-solid fa-layer-group"></i> Trazer para Frente</button>
+    <button class="ctx-item" id="ctx-order-back"><i class="fa-solid fa-layer-group fa-flip-vertical"></i> Enviar para Trás</button>
+    <div class="divider"></div>
+    <button class="ctx-item danger" id="ctx-delete"><i class="fa-solid fa-trash"></i> Excluir <span>Del</span></button>
+  </div>
+
+  <!-- TOAST NOTIFICATION DE SALVAMENTO / EXPORTAÇÃO -->
+  <div id="export-toast" class="export-toast" style="display:none;">
+    <div class="toast-icon"><i class="fa-solid fa-circle-check"></i></div>
+    <div class="toast-content">
+      <div class="toast-title" id="toast-title">Arquivo Exportado com Sucesso!</div>
+      <div class="toast-msg" id="toast-msg">Salvo na pasta escolhida</div>
+    </div>
+    <button class="toast-btn" id="btn-toast-open-folder" title="Abrir pasta no Windows Explorer"><i class="fa-solid fa-folder-open"></i> Abrir Pasta</button>
+    <button class="toast-close" id="btn-toast-close">&times;</button>
+  </div>
+
+  <!-- AUTO-SAVE RECOVERY NOTIFICATION BAR -->
+  <div id="autosave-recovery-bar" class="autosave-bar" style="display:none;">
+    <div class="autosave-content">
+      <i class="fa-solid fa-clock-rotate-left"></i>
+      <span>Encontramos um projeto não salvo da sua última sessão. Deseja recuperá-lo?</span>
+    </div>
+    <div class="autosave-actions">
+      <button id="btn-recover-autosave" class="btn-recover"><i class="fa-solid fa-arrow-rotate-left"></i> Recuperar Projeto</button>
+      <button id="btn-discard-autosave" class="btn-discard"><i class="fa-solid fa-xmark"></i> Descartar</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE IMPRESSÃO EM MOSAICO / PÔSTER (DECALQUES GRANDES EM MÚLTIPLAS FOLHAS A4) -->
+  <div class="modal-backdrop" id="tile-print-modal" style="display:none;">
+    <div class="modal-window" style="max-width: 580px;">
+      <div class="modal-header">
+        <div class="modal-title"><i class="fa-solid fa-table-cells-large"></i> Impressão em Mosaico / Pôster (Decalques Grandes)</div>
+        <button class="modal-close-btn" id="btn-close-tile-print">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12px; color:#aaa; margin-top:0; margin-bottom:14px; line-height:1.4;">
+          Imprima decalques e artes maiores que uma folha em múltiplos papéis com marcas de alinhamento e cruz de sobreposição para montagem perfeita.
+        </p>
+
+        <!-- Informações de Tamanho Real -->
+        <div class="tile-stats-box" style="background:#1b1d24; border:1px solid #363a48; border-radius:6px; padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span style="display:block; font-size:11px; color:#888;">Tamanho da Arte:</span>
+            <strong id="tile-artwork-dims" style="font-size:15px; color:#00e5ff;">0.0 x 0.0 cm</strong>
+          </div>
+          <div style="text-align:right;">
+            <span style="display:block; font-size:11px; color:#888;">Divisão Calculada:</span>
+            <strong id="tile-pages-count" style="font-size:15px; color:#39d353;">1 Folha A4</strong>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Tamanho do Papel da Impressora:</label>
+          <select id="tile-paper-size" class="modal-select">
+            <option value="A4" selected>Folha A4 Padrão (210 x 297 mm)</option>
+            <option value="A3">Folha A3 (297 x 420 mm)</option>
+            <option value="Letter">Folha Carta (216 x 279 mm)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Margem de Sobreposição (Overlap):</label>
+          <div style="display:flex; align-items:center; gap:10px; width:100%;">
+            <input type="range" id="tile-overlap-slider" min="5" max="30" value="10" step="1" style="flex:1;">
+            <span id="tile-overlap-val" style="min-width:50px; font-weight:bold; color:#00e5ff;">10 mm</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>O que Imprimir:</label>
+          <select id="tile-print-scope" class="modal-select">
+            <option value="drawing" selected>Apenas o Desenho (Ajuste Exato ao Conteúdo)</option>
+            <option value="page">Página Inteira</option>
+            <option value="selection">Apenas Objetos Selecionados</option>
+          </select>
+        </div>
+
+        <!-- Opções de Alinhamento e Cruz -->
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:12px; cursor:pointer; color:#eee;">
+            <input type="checkbox" id="tile-chk-crosshairs" checked>
+            <span>Imprimir Cruzes de Alinhamento (+) e Linhas de Corte</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:12px; cursor:pointer; color:#eee;">
+            <input type="checkbox" id="tile-chk-labels" checked>
+            <span>Numerar Folhas no Rodapé (Ex: Folha 1 de 4 - Linha 1, Col 1)</span>
+          </label>
+        </div>
+
+        <!-- Mini Preview do Grid de Folhas -->
+        <div style="margin-top:14px;">
+          <span style="font-size:11px; color:#888; display:block; margin-bottom:6px;">Esquema de Montagem das Folhas:</span>
+          <div id="tile-grid-preview" style="background:#14151a; border:1px dashed #444; border-radius:6px; min-height:80px; display:flex; align-items:center; justify-content:center; padding:10px;">
+            <!-- Grid dinâmico gerado via JS -->
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer" style="display:flex; justify-content:flex-end; gap:10px; padding:12px 16px; border-top:1px solid #282a36;">
+        <button class="btn-secondary" id="btn-cancel-tile-print">Cancelar</button>
+        <button class="btn-primary highlight-btn" id="btn-confirm-tile-print"><i class="fa-solid fa-print"></i> Imprimir Folhas em Mosaico</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT NATIVO OCULTO PARA ABRIR ARQUIVOS .2TDRAW, .SVG E IMAGENS -->
+  <input type="file" id="native-open-file-input" style="display:none;" accept=".2tdraw,.svg,.png,.jpg,.jpeg">
+
+  <!-- SCRIPT ENGINE INCLUSION -->
+  <script src="canvas.js"></script>
+  <script src="palette.js"></script>
+  <script src="tools.js"></script>
+  <script src="exporter.js"></script>
+  <script src="app.js"></script>
+  <script src="mcp_bridge.js"></script>
+</body>
+</html>
